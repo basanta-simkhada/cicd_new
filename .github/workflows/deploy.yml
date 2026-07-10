@@ -31,8 +31,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: testing steps
-        run: |
-          mkdir /opt/test
+        run: mkdir test
 
   deploy-node:
     needs: stage
