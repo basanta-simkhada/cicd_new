@@ -26,10 +26,16 @@ jobs:
               - 'node/**'
             java:
               - 'java/**'
+  
+  stage:
+    runs-on: self-hosted
+    steps:
+      - name: testing steps
+        run: |
+          mkdir /opt/test
 
   deploy-node:
-    needs: detect-changes
-    if: needs.detect-changes.outputs.node_changed == 'true'
+    needs: stage
     runs-on: self-hosted
 
     steps:
